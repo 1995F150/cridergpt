@@ -13,6 +13,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useAdmin } from '@/hooks/useAdmin';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { PanelLoadingFallback } from '@/components/panels/PanelLoadingFallback';
+import { UniversalComputeBanner } from '@/components/announcements/UniversalComputeBanner';
+import { Link } from 'react-router-dom';
 
 // Lazy-load all panels for faster initial page load
 const ChatPanel = lazy(() => import('@/components/panels/ChatPanel'));
@@ -255,6 +257,8 @@ export default function Index() {
             isMobile={isMobile}
           />
           
+          {activePanel === 'chat' && <UniversalComputeBanner />}
+
           <main className={`flex-1 min-h-0 bg-background ${activePanel === 'chat' && user ? 'overflow-hidden' : 'overflow-auto'}`}>
             <div className="h-full">
               <Suspense fallback={<PanelLoadingFallback />}>
@@ -266,6 +270,24 @@ export default function Index() {
             {!user && activePanel === 'chat' && (
               <section className="border-t border-border bg-card px-4 py-8 md:px-8 md:py-12">
                 <div className="max-w-3xl mx-auto space-y-8">
+                  <div className="rounded-xl border-2 border-primary/50 bg-primary/5 p-5 md:p-6 space-y-3">
+                    <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                      Engineering milestone · December 8, 2026
+                    </p>
+                    <h2 className="text-xl md:text-2xl font-bold text-foreground">
+                      Introducing the CriderGPT Universal Compute Engine
+                    </h2>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      CriderGPT has developed and validated its own Vulkan-based GPU computing framework, designed to reduce dependence on proprietary computing platforms such as NVIDIA CUDA. AI adapter training has been confirmed on an AMD Radeon RX 580. Support for compatible Intel and NVIDIA hardware is a development objective.
+                    </p>
+                    <Link
+                      to="/universal-compute-engine"
+                      className="inline-flex items-center text-sm font-semibold text-primary hover:underline"
+                    >
+                      Read the full announcement →
+                    </Link>
+                  </div>
+
                   <div className="space-y-3">
                     <h2 className="text-lg md:text-xl font-bold text-foreground">What is CriderGPT?</h2>
                     <p className="text-sm text-muted-foreground leading-relaxed">
