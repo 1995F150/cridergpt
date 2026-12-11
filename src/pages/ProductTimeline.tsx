@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, Clock3, Cpu, Flag, S
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Footer } from "@/components/Footer";
+import { TimelineInvestment } from "@/components/announcements/TimelineInvestment";
 import { milestoneDate, milestoneYears, productMilestones, selectMilestones, timelineReviewedOn } from "@/lib/productTimeline";
 
 export default function ProductTimeline() {
@@ -42,6 +43,7 @@ export default function ProductTimeline() {
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
               <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4" />June 2025 — present</span>
               <span>Last reviewed <time dateTime={timelineReviewedOn}>{milestoneDate(timelineReviewedOn)}</time></span>
+              <a href="#investment" className="inline-flex items-center gap-1 text-primary underline underline-offset-4">Investment &amp; infrastructure<ArrowRight className="h-3.5 w-3.5" /></a>
             </div>
           </div>
         </section>
@@ -91,10 +93,10 @@ export default function ProductTimeline() {
           </div>
         </section>
 
+        <TimelineInvestment />
         <section className="border-y border-border bg-muted/30" aria-labelledby="next-heading">
-          <div className="container grid max-w-5xl gap-8 px-4 py-10 md:grid-cols-2">
+          <div className="container max-w-5xl px-4 py-10">
             <div><p className="text-sm font-medium text-primary">Still being built</p><h2 id="next-heading" className="mt-2 text-2xl font-bold">The next chapter</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">Private-server synchronization, archives and the Training Control Center remain unfinished. Broader GPU compatibility and full GPU training are development objectives, not completed achievements.</p></div>
-            <div><h2 className="text-xl font-semibold">The investment behind the journey</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">Spending totals have not been published. This history does not estimate costs or treat product prices as development spending.</p><p className="mt-3 text-sm leading-relaxed text-muted-foreground">The direction has stayed consistent: practical tools, ownership of infrastructure and technology built for the long term.</p></div>
           </div>
         </section>
         <section className="container max-w-5xl px-4 py-12 text-center"><h2 className="text-2xl font-semibold">Build technology that lasts for generations.</h2><p className="mt-4 text-sm text-muted-foreground">Jessie Crider · Founder, Owner &amp; CTO</p><p className="mt-6 font-semibold text-primary">In CriderGPT We Trust.</p></section>

@@ -15,6 +15,11 @@ export interface ProductMilestone {
 
 export const productMilestones: ProductMilestone[] = history.milestones;
 export const timelineReviewedOn = history.reviewedOn;
+export const investmentReports = history.investmentReports;
+
+export function investmentMoney(amount: number, currency: string): string {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
+}
 
 export function milestoneYears(items: ProductMilestone[]): string[] {
   return [...new Set(items.map((item) => item.date.slice(0, 4)))].sort();

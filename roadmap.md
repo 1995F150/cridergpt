@@ -4,7 +4,8 @@
 - [x] Add a public CriderGPT history page with documented milestones, year filters, and current development status.
 - [x] Keep milestones in one maintained source and link the page from existing public navigation.
 - [x] Verify timeline dates, future-year support, filters, links, and desktop/mobile rendering.
-- [ ] Add public spending amounts and dates (waiting for Jessie's figures; no estimates published).
+- [x] Add Jessie's dated public investment, infrastructure and separate preliminary software replacement-cost estimate in an expandable maintained source.
+- [ ] Verify the investment section and updated tests on desktop and mobile.
 
 ## Hybrid backend
 

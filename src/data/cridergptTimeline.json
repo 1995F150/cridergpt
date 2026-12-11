@@ -1,5 +1,19 @@
 {
   "reviewedOn": "2026-12-11",
+  "investmentReports": [
+    {
+      "asOf": "2026-12-11",
+      "source": "Founder-reported · Jessie Crider",
+      "currency": "USD",
+      "directInvestment": { "amount": 2100, "qualifier": "Approximately this amount or more" },
+      "breakdown": [
+        { "id": "software-services", "title": "Software, services & advertising", "amount": 700, "qualifier": "Approximately", "description": "Advertising, software, API consumption, Supabase backend services, authentication, database storage and cross-platform application infrastructure." },
+        { "id": "physical-infrastructure", "title": "Physical computing & servers", "amount": 1400, "qualifier": "More than", "description": "Physical computing and server infrastructure, including a dedicated 22U server cabinet." }
+      ],
+      "infrastructure": { "serverCount": 2, "cabinetSizeU": 22, "description": "CriderGPT operates across two servers, including a dedicated environment running the custom CriderGPT Engine." },
+      "softwareReplacementEstimate": { "amount": 400000, "qualifier": "More than", "basis": "Preliminary founder estimate", "assessmentStatus": "Pending comprehensive GitHub repository assessment", "isActualSpending": false, "isFormalValuation": false }
+    }
+  ],
   "milestones": [
     {"id":"first-build","date":"2025-06","title":"An idea becomes CriderGPT","category":"Foundation","status":"Milestone","description":"Jessie Crider begins developing CriderGPT: building features, testing ideas and preparing an AI assistant for launch.","progress":"From an idea to a working product."},
     {"id":"launch","date":"2025-07","title":"CriderGPT launches","category":"Foundation","status":"Milestone","description":"CriderGPT launches as Jessie's own AI business. The website becomes the foundation for an expanding collection of tools.","progress":"From development to a public AI product."},
