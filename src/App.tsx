@@ -38,6 +38,7 @@ import BreedIndex from "./pages/BreedIndex";
 import BreedDetail from "./pages/BreedDetail";
 import Guides from "./pages/Guides";
 import UniversalComputeEngine from "./pages/UniversalComputeEngine";
+import ProductTimeline from "./pages/ProductTimeline";
 import GuideDetail from "./pages/GuideDetail";
 import Recipes from "./pages/Recipes";
 import LinkPC from "./pages/LinkPC";
@@ -162,6 +163,7 @@ const App = () => {
                       <Route path="/breeds/:slug" element={<BreedDetail />} />
                       <Route path="/guides" element={<Guides />} />
                       <Route path="/universal-compute-engine" element={<UniversalComputeEngine />} />
+                      <Route path="/our-story" element={<ProductTimeline />} />
                       <Route path="/guides/:slug" element={<GuideDetail />} />
                       <Route path="/recipes" element={<Recipes />} />
                       <Route path="/link-pc" element={<LinkPC />} />

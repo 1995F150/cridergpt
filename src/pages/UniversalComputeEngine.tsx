@@ -170,6 +170,7 @@ export default function UniversalComputeEngine() {
           <p className="mt-6 text-lg font-bold tracking-wide text-primary md:text-xl">
             In CriderGPT We Trust.
           </p>
+          <Button asChild variant="link" className="mt-4"><Link to="/our-story">Explore the CriderGPT timeline</Link></Button>
         </section>
       </main>
 

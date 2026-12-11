@@ -1,5 +1,13 @@
 # Hybrid backend and training control
 
+## Public product timeline
+- [x] Add a public CriderGPT history page with documented milestones, year filters, and current development status.
+- [x] Keep milestones in one maintained source and link the page from existing public navigation.
+- [x] Verify timeline dates, future-year support, filters, links, and desktop/mobile rendering.
+- [ ] Add public spending amounts and dates (waiting for Jessie's figures; no estimates published).
+
+## Hybrid backend
+
 - [x] Inspect existing authentication, storage, chat, memory, cleanup, permissions, and Engine integration.
 - [x] Pause automatic data deletion (jobs 3, 4, 5 paused; re-enable with cron.alter_job active := true).
 - [ ] Define a versioned private-server contract and non-destructive synchronization foundations.
