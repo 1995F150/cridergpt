@@ -11,8 +11,8 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
 
-type Action = 'health' | 'models' | 'chat';
-const TIMEOUTS: Record<Action, number> = { health: 15000, models: 15000, chat: 90000 };
+type Action = 'health' | 'models' | 'chat' | 'call';
+const TIMEOUTS: Record<Action, number> = { health: 15000, models: 15000, chat: 90000, call: 110000 };
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
 
     const body: { action?: string; model?: string; message?: string } = incoming;
     const action = (body.action ?? 'health') as Action;
-    if (!(action in TIMEOUTS)) return json({ error: 'Unknown action' }, 400);
+    if (!Object.hasOwn(TIMEOUTS, action)) return json({ error: 'Unknown action' }, 400);
     if (action !== 'health' && !key) return json({ error: 'CRIDERGPT_API_KEY not configured' }, 500);
 
     let url = `${base}/v1/health`;
@@ -59,6 +59,14 @@ Deno.serve(async (req) => {
     if (action === 'models') {
       url = `${base}/v1/models`;
       init.headers = { Authorization: `Bearer ${key}` };
+    } else if (action === 'call') {
+      if (typeof incoming.audio !== 'string' || incoming.audio.length > 2_796_204 || !incoming.audio) {
+        return json({ error: 'Provide a recording of up to 2 MiB.' }, 400);
+      }
+      url = `${base}/v1/call`;
+      init.method = 'POST';
+      init.headers = { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
+      init.body = JSON.stringify({ model: incoming.model, audio: incoming.audio, history: incoming.history });
     } else if (action === 'chat') {
       const model = typeof body.model === 'string' ? body.model.trim() : '';
       const message = typeof body.message === 'string' ? body.message.trim() : '';
