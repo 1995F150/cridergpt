@@ -1,5 +1,9 @@
 # Hybrid backend and training control
 
+## Model chat logging
+- [x] Restore native-model interaction and AI memory logging without changing model selection or replaying inference.
+- [x] Test logging success and failures; 30 native-chat tests passed and preview build is healthy. Live signed-in verification remains unavailable because this project's user-managed authentication cannot issue a test session.
+
 ## Public product timeline
 - [x] Add a public CriderGPT history page with documented milestones, year filters, and current development status.
 - [x] Keep milestones in one maintained source and link the page from existing public navigation.

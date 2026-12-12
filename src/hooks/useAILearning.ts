@@ -1,4 +1,4 @@
-import { generateNativeResponse, type NativeChatResult } from '@/utils/nativeChat';
+import { generateNativeResponse, nativeMessageMetadata, type NativeChatResult } from '@/utils/nativeChat';
 
 import { useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
@@ -53,8 +53,8 @@ export function useAILearning() {
     category?: string,
     topic?: string,
     contextTags: string[] = []
-  ): Promise<void> => {
-    if (!user) return;
+  ): Promise<boolean> => {
+    if (!user) return false;
 
     try {
       const { error } = await supabase
@@ -70,9 +70,12 @@ export function useAILearning() {
 
       if (error) {
         console.error('Error storing interaction:', error);
+        return false;
       }
+      return true;
     } catch (error) {
       console.error('Storage error:', error);
+      return false;
     }
   }, [user]);
 
@@ -111,7 +114,30 @@ export function useAILearning() {
     if (selectedModel.startsWith('native:')) {
       if (!user) throw new Error('Sign in to use native models.');
       setIsLoading(true);
-      try { return await generateNativeResponse(input, selectedModel, conversationHistory, imageData); }
+      try {
+        const result = await generateNativeResponse(input, selectedModel, conversationHistory, imageData);
+        // Native inference bypasses the legacy route, not the learning records.
+        // Logging failures must never discard a generated reply or replay inference.
+        const writes = await Promise.allSettled([
+          storeInteraction(input || 'Image analysis', result.response, category, undefined, [
+            category || 'general', 'crider-gpt', 'native-model',
+            result.model || selectedModel,
+            imageData || result.imageUrl ? 'vision-analysis' : 'text-interaction',
+          ]),
+          storeMemory(input || 'Image analysis', result.response,
+            imageData || result.imageUrl ? 'image' : 'conversation', {
+              ...nativeMessageMetadata(result),
+              category: category || 'general',
+              model: result.model || selectedModel.slice('native:'.length),
+              requested_model: result.requested_model || selectedModel,
+              imageUrl: result.imageUrl,
+            }),
+        ]);
+        if (writes.some(write => write.status === 'rejected' || !write.value)) {
+          toast({ title: 'AI memory not saved', description: 'Your model replied, but its learning record could not be saved. Your chat history is saved separately.', variant: 'destructive' });
+        }
+        return result;
+      }
       finally { setIsLoading(false); }
     }
     // Handle demo mode for non-authenticated users
@@ -177,7 +203,7 @@ export function useAILearning() {
     } finally {
       setIsLoading(false);
     }
-  }, [user, storeInteraction]);
+  }, [user, storeInteraction, storeMemory, toast]);
 
   const getKnowledgeStats = useCallback(async (): Promise<{
     totalInteractions: number;

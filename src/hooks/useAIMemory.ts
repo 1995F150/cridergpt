@@ -75,8 +75,8 @@ export function useAIMemory() {
     aiResponse: string,
     source: 'conversation' | 'image' | 'document',
     metadata: Record<string, any> = {}
-  ): Promise<void> => {
-    if (!user) return;
+  ): Promise<boolean> => {
+    if (!user) return false;
 
     setIsLoading(true);
     try {
@@ -100,9 +100,12 @@ export function useAIMemory() {
 
       if (error) {
         console.error('Error storing memory:', error);
+        return false;
       }
+      return true;
     } catch (error) {
       console.error('Memory storage error:', error);
+      return false;
     } finally {
       setIsLoading(false);
     }
