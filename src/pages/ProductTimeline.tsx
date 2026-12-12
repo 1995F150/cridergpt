@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, Clock3, Cpu, Flag, S
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Footer } from "@/components/Footer";
+import { FounderLegacy } from "@/components/announcements/FounderLegacy";
 import { TimelineInvestment } from "@/components/announcements/TimelineInvestment";
 import { milestoneDate, milestoneYears, productMilestones, selectMilestones, timelineReviewedOn } from "@/lib/productTimeline";
 
@@ -56,6 +57,8 @@ export default function ProductTimeline() {
             ))}
           </div>
         </section>
+
+        <FounderLegacy />
 
         <section aria-labelledby="milestones-heading" className="container max-w-5xl px-4 pb-12">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
