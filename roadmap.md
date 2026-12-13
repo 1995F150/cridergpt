@@ -21,6 +21,6 @@
 - [ ] Prepare authorized agent capabilities using implemented server support only.
 - [ ] Add focused tests, validate available flows, and document deployment, rollback, and external dependencies.
 ## First ad campaign (Facebook)
-- [ ] Add purchase counting for Facebook with a regional permission box and Cookie settings link.
-- [ ] Rewrite the privacy policy to disclose advertising sharing with Facebook.
+- [x] Add purchase counting for Facebook with a regional permission box and Cookie settings link (tested in preview).
+- [x] Rewrite the privacy policy to disclose advertising sharing with Facebook.
 - [ ] Verify the purchase event on the published site, then create the paused campaign and request spend approval.
