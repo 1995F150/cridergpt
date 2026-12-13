@@ -3,6 +3,7 @@ import { APP_VERSION } from "@/config/appVersion";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePWAInstall } from "@/hooks/usePWAInstall";
+import { openCookieSettings } from "@/components/consent/ConsentManager";
 
 export function Footer() {
   const { isInstallable, isInstalled, promptInstall } = usePWAInstall();
@@ -54,6 +55,18 @@ export function Footer() {
             >
               Terms
             </Link>
+            <span className="text-muted-foreground hidden sm:inline">•</span>
+            <Link to="/privacy" className="text-muted-foreground hover:text-primary transition-colors">
+              Privacy
+            </Link>
+            <span className="text-muted-foreground hidden sm:inline">•</span>
+            <button
+              type="button"
+              onClick={openCookieSettings}
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              Cookie settings
+            </button>
           </div>
         </div>
       </div>

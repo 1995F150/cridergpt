@@ -1,10 +1,11 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ShieldCheck, Database, Lock, Mail, Baby, Globe, Trash2 } from "lucide-react";
+import { ShieldCheck, Database, Lock, Mail, Baby, Globe, Trash2, Megaphone } from "lucide-react";
+import { openCookieSettings } from "@/components/consent/ConsentManager";
 
 export default function PrivacyPolicy() {
-  const lastUpdated = "June 9, 2026";
+  const lastUpdated = "December 13, 2026";
   const { pkg } = useParams<{ pkg?: string }>();
   const [params] = useSearchParams();
 
@@ -54,7 +55,9 @@ export default function PrivacyPolicy() {
           <CardContent className="text-sm text-muted-foreground space-y-2">
             <p>
               {appName} respects your privacy. We do <strong>not</strong> sell your personal data,
-              your content, or your cookies to anyone — ever.
+              your content, or your cookies to anyone — ever. On the website we do share limited
+              visit and purchase activity with Meta (Facebook) to measure our own advertising,
+              as described under "Advertising measurement" below.
             </p>
             <p>
               We collect only what we need to run the app: your account info, your content,
@@ -97,7 +100,10 @@ export default function PrivacyPolicy() {
               <li>Improve stability via aggregated, anonymized analytics.</li>
             </ul>
             <p className="pt-2">
-              We do <strong>not</strong> sell, rent, or share your data with advertisers or data brokers.
+              We do <strong>not</strong> sell or rent your data, and we do not share it with data
+              brokers. Your chats, records, files and account details are never sent to advertising
+              platforms. The one advertising-related sharing we do is described under
+              "Advertising measurement" below.
             </p>
           </CardContent>
         </Card>
@@ -116,9 +122,37 @@ export default function PrivacyPolicy() {
               <li><strong className="text-foreground">Google Play Billing / Apple In-App Purchase</strong> — mobile digital purchases.</li>
               <li><strong className="text-foreground">OpenAI &amp; Lovable AI Gateway</strong> — AI model inference (when the app uses AI features). Prompts are processed transiently and are not used to train public models.</li>
               <li><strong className="text-foreground">Google AdMob</strong> — ads (free tier only; paid apps and paid users see no ads). See Google's <a className="underline text-primary" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">partner policy</a>.</li>
+              <li><strong className="text-foreground">Meta (Facebook) Pixel</strong> — advertising measurement on the website, subject to your choice in Cookie settings.</li>
               <li><strong className="text-foreground">Google Analytics / Firebase</strong> — anonymized usage analytics and crash reporting.</li>
               <li><strong className="text-foreground">Optional integrations</strong>: Google, Snapchat, TikTok, GitHub, X, Spotify — only if you connect them.</li>
             </ul>
+          </CardContent>
+        </Card>
+
+        <Card id="advertising">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Megaphone className="w-5 h-5 text-primary" /> Advertising measurement
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="text-sm text-muted-foreground space-y-2">
+            <p>
+              We advertise CriderGPT on Facebook. To see whether those ads work, the website
+              (cridergpt.com) uses the <strong className="text-foreground">Meta Pixel</strong>, a
+              tool provided by Meta Platforms.
+            </p>
+            <ul className="list-disc list-inside space-y-1">
+              <li><strong className="text-foreground">What is shared with Meta:</strong> that a page on our site was visited, and that a paid plan was purchased, with the amount and currency and a checkout reference. Meta also receives standard browser details such as IP address and browser type, and sets its own cookies.</li>
+              <li><strong className="text-foreground">What is not shared:</strong> your chats, records, uploads, email address, name or payment card details.</li>
+              <li><strong className="text-foreground">Why:</strong> to measure and improve our advertising, including letting Meta show our ads to people more likely to be interested.</li>
+              <li><strong className="text-foreground">Your choice:</strong> visitors in the EU/EEA, the UK, Switzerland and Canada are asked first, and nothing is sent to Meta unless they accept. Elsewhere it is on by default. Everyone can turn it off at any time in{" "}
+                <button type="button" onClick={openCookieSettings} className="underline text-primary">Cookie settings</button>, and we honor the Global Privacy Control browser signal as a refusal.</li>
+            </ul>
+            <p>
+              We are not paid for this data and we do not sell it. Meta handles what it receives
+              under its own{" "}
+              <a className="underline text-primary" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noreferrer">privacy policy</a>.
+            </p>
           </CardContent>
         </Card>
 

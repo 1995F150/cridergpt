@@ -140,7 +140,9 @@ serve(async (req) => {
         success: true, 
         plan: planName,
         email: email,
-        mode: session.mode
+        mode: session.mode,
+        amount: typeof session.amount_total === "number" ? session.amount_total / 100 : null,
+        currency: session.currency ? session.currency.toUpperCase() : null
       }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },

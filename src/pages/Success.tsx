@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { trackMetaPurchase } from "@/lib/metaPixel";
 
 const Success = () => {
   const [searchParams] = useSearchParams();
@@ -27,6 +28,10 @@ const Success = () => {
         if (error) throw error;
 
         if (data?.success) {
+          // Report the confirmed purchase for ad measurement, only when the visitor's choice allows it.
+          if (typeof data.amount === "number" && data.currency) {
+            void trackMetaPurchase({ eventId: sessionId, value: data.amount, currency: data.currency });
+          }
           toast({
             title: "Subscription Activated!",
             description: `Your ${data.plan} plan is now active.`,

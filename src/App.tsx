@@ -16,6 +16,7 @@ import { MaintenanceGuard } from "@/components/MaintenanceGuard";
 import { OfflineBanner } from "@/components/OfflineIndicator";
 import { OnboardingTour } from "@/components/OnboardingTour";
 import { initGA } from './utils/analytics';
+import { ConsentManager } from '@/components/consent/ConsentManager';
 import Index from "./pages/Index";
 import Info from "./pages/Info";
 import Auth from "./pages/Auth";
@@ -129,6 +130,7 @@ const App = () => {
               <BrowserRouter>
                 <AuthProvider>
                 <ReferralCaptureMount />
+                <ConsentManager />
                 <AppOpenInterstitial />
                 <MaintenanceGuard>
                   <OfflineBanner />
