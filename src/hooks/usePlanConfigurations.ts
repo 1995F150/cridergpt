@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { currentPlanFeatures } from '@/lib/planPresentation';
 
 interface PlanConfiguration {
   plan_name: string;
@@ -106,5 +107,9 @@ export function usePlanConfigurations() {
     fetchPlans();
   }, []);
 
-  return { plans, loading, error };
+  return {
+    plans: plans.map(plan => ({ ...plan, features: currentPlanFeatures(plan.plan_name, plan.features) })),
+    loading,
+    error,
+  };
 }

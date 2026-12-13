@@ -4,3 +4,4 @@
 - Keep investment figures and infrastructure in dated `investmentReports` records alongside milestones; render every report from that source so figures remain editable and additional reports can be added without changing presentation code.
 - Keep the public product-history route separate from the authenticated activity timeline; product milestones must not expose personal activity or private financial records.
 - Public history uses documented dates and explicit development/validation states; never infer releases, completed capabilities, or spending from plans.
+- Derive replacements for legacy subscription model labels from the configured model registry through `planPresentation`; keep fetched prices, limits, and non-model features untouched so presentation updates cannot change entitlements.

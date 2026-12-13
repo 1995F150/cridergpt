@@ -131,18 +131,18 @@ useEffect(() => {
           {plans.map((plan) => (
             <div
               key={plan.plan_name}
-              className={`relative rounded-2xl p-6 border-2 transition-all duration-300 ${
+              className={`relative min-w-0 flex flex-col rounded-lg p-6 border-2 transition-colors ${
                 plan.plan_name === "pro"
-                  ? "border-cyber-blue bg-cyber-blue/5 shadow-lg shadow-cyber-blue/20"
-                  : "border-border bg-card hover:border-cyber-blue/50"
+                  ? "border-primary bg-card"
+                  : "border-border bg-card hover:border-primary/50"
               }`}
             >
               {plan.plan_name === "pro" && (
                 <Badge
                   variant="secondary"
-                  className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-cyber-blue to-tech-accent text-background border-0"
+                  className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-primary-foreground border-0 whitespace-nowrap"
                 >
-                  Most Popular
+                  Advanced work
                 </Badge>
               )}
 
@@ -161,18 +161,15 @@ useEffect(() => {
               <ul className="space-y-3 mb-6">
                 {plan.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                    <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                     <span className="text-sm text-muted-foreground">{feature}</span>
                   </li>
                 ))}
               </ul>
 
               <Button
-                className={`w-full ${
-                  plan.plan_name === "pro"
-                    ? "bg-gradient-to-r from-cyber-blue to-tech-accent hover:opacity-90"
-                    : "bg-cyber-blue hover:bg-cyber-blue/90"
-                }`}
+                className="w-full mt-auto"
+                variant={plan.plan_name === "free" ? "outline" : "default"}
                 size="lg"
                 disabled={loading === plan.plan_name}
                 onClick={() => handlePlanSelect(plan.plan_name)}

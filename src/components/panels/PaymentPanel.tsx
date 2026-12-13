@@ -90,47 +90,48 @@ export function PaymentPanel() {
 
 
   return (
-    <div className="panel h-full w-full p-6 overflow-y-auto">
-      <div className="max-w-6xl mx-auto space-y-8">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-green-600 mb-4">
-            ✅ CriderGPT – Payment & Billing
+    <div className="panel h-full w-full p-4 sm:p-6 overflow-y-auto">
+      <div className="max-w-6xl mx-auto space-y-8 pb-6">
+        <div className="text-center space-y-3">
+          <p className="text-sm font-medium text-primary">CriderGPT subscriptions</p>
+          <h1 className="text-3xl font-bold text-foreground">
+            Plans & billing
           </h1>
-          <p className="text-muted-foreground text-lg">
-            Choose the perfect plan for your needs
+          <p className="text-muted-foreground text-base max-w-xl mx-auto">
+            Start with everyday AI assistance. Choose more capacity for your projects, files, and advanced work.
           </p>
         </div>
 
         <ManageSubscription />
 
-        <div className="grid md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 pt-3">
           {plans.map((plan) => (
             <Card
               key={plan.plan_name}
-              className={`relative transition-all duration-300 ${
+              className={`relative min-w-0 flex flex-col transition-colors ${
                 plan.plan_name === "pro"
-                  ? "border-2 border-primary bg-primary/5 shadow-lg shadow-primary/20"
+                  ? "border-2 border-primary bg-card"
                   : "border border-border hover:border-primary/50"
               }`}
             >
               {plan.plan_name === "pro" && (
                 <Badge
                   variant="secondary"
-                  className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-cyber-blue to-tech-accent text-background border-0"
+                  className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-primary-foreground border-0 whitespace-nowrap"
                 >
-                  Most Popular
+                  Advanced work
                 </Badge>
               )}
 
-              <CardHeader className="text-center">
-                <div className="flex items-center justify-center mb-2">
+              <CardHeader className="text-center pt-8">
+                <div className="flex items-center justify-center mb-2 text-primary">
                   {iconMap[plan.plan_name] || <CreditCard className="h-6 w-6" />}
                 </div>
-                <CardTitle className="text-2xl">{plan.plan_display_name}</CardTitle>
+                <CardTitle className="text-xl break-words">{plan.plan_display_name}</CardTitle>
                 <CardDescription>
-                  {plan.plan_name === "free" && "Perfect for getting started"}
-                  {plan.plan_name === "plus" && "Enhanced features for power users"}
-                  {plan.plan_name === "pro" && "Complete solution for professionals"}
+                  {plan.plan_name === "free" && "Everyday chat and essential tools"}
+                  {plan.plan_name === "plus" && "More room for projects and creative work"}
+                  {plan.plan_name === "pro" && "Higher limits for demanding workflows"}
                 </CardDescription>
                 <div className="flex items-baseline justify-center mt-4">
                   <span className="text-4xl font-bold text-primary">
@@ -142,22 +143,19 @@ export function PaymentPanel() {
                 </div>
               </CardHeader>
 
-              <CardContent>
+              <CardContent className="flex flex-1 flex-col">
                 <ul className="space-y-3 mb-6">
                   {plan.features.map((feature, index) => (
                     <li key={index} className="flex items-start gap-3">
-                      <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm text-muted-foreground">{feature}</span>
+                      <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                      <span className="text-sm text-foreground break-words min-w-0">{feature}</span>
                     </li>
                   ))}
                 </ul>
 
                 <Button
-                  className={`w-full ${
-                    plan.plan_name === "pro"
-                      ? "bg-gradient-to-r from-cyber-blue to-tech-accent hover:opacity-90"
-                      : "bg-primary hover:bg-primary/90"
-                  }`}
+                  className="w-full mt-auto"
+                  variant={plan.plan_name === "free" ? "outline" : "default"}
                   size="lg"
                   disabled={loading === plan.plan_name}
                   onClick={() => handlePlanSelect(plan.plan_name)}
