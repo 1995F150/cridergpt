@@ -23,4 +23,5 @@
 ## First ad campaign (Facebook)
 - [x] Add purchase counting for Facebook with a regional permission box and Cookie settings link (tested in preview).
 - [x] Rewrite the privacy policy to disclose advertising sharing with Facebook.
-- [ ] Verify the purchase event on the published site, then create the paused campaign and request spend approval.
+- [x] Publish, verify visit counting on the live site, and create the paused campaign. A real purchase send is still unverified.
+- [ ] Turn the campaign on after Jessie approves the spend.
