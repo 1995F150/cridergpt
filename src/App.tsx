@@ -118,6 +118,19 @@ const App = () => {
     void supabase;
   }, []);
 
+  // Status stays reachable without the main app, sign-in, or maintenance checks.
+  if (typeof window !== "undefined" && /^\/status\/?$/.test(window.location.pathname)) {
+    const statusUrl = "https://cridergpt-product-status.jcrider08.chatgpt.site/";
+    return (
+      <main className="flex h-dvh flex-col bg-background text-foreground">
+        <iframe title="CriderGPT product status" src={statusUrl} className="min-h-0 flex-1 w-full border-0" />
+        <a href={statusUrl} className="border-t p-3 text-center text-sm underline">
+          Open CriderGPT Status directly
+        </a>
+      </main>
+    );
+  }
+
   return (
     <ErrorBoundary>
       <HelmetProvider>
