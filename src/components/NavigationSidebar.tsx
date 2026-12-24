@@ -239,6 +239,7 @@ export function NavigationSidebar({ activeTab, onTabChange, isDeveloper = false 
       
       <ScrollArea className="flex-1">
         <div className="px-3 pb-4">
+          <a href="/systems" className="block rounded-md px-3 py-2 text-sm font-medium hover:bg-muted">Systems</a>
           {navigationGroups.map((group, groupIndex) => (
             <div key={group.label} className="mb-4">
               <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground tracking-wider">
