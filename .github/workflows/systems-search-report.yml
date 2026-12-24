@@ -1,0 +1,27 @@
+name: Systems publishing and search health
+on:
+  schedule:
+    - cron: "43 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: systems-search-report
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SYSTEMS_SUPABASE_URL: ${{ vars.SYSTEMS_SUPABASE_URL }}
+      SYSTEMS_SUPABASE_SERVICE_KEY: ${{ secrets.SYSTEMS_SUPABASE_SERVICE_KEY }}
+      SYSTEMS_SEARCH_CONSOLE_PROPERTY: ${{ vars.SYSTEMS_SEARCH_CONSOLE_PROPERTY }}
+      SYSTEMS_SEARCH_CONSOLE_SERVICE_ACCOUNT: ${{ secrets.SYSTEMS_SEARCH_CONSOLE_SERVICE_ACCOUNT }}
+      SYSTEMS_SUBMIT_SITEMAPS: ${{ vars.SYSTEMS_SUBMIT_SITEMAPS }}
+      SYSTEMS_DEPLOY_HOOK_URL: ${{ secrets.SYSTEMS_DEPLOY_HOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/systems-search-report.mjs

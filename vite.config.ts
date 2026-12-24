@@ -31,7 +31,7 @@ export default defineConfig(({ mode, command }) => ({
       configurePreviewServer(server) {
         server.middlewares.use((req, _res, next) => {
           const [pathname, query] = (req.url ?? "").split("?");
-          if (/^\/systems(?:\/[a-z0-9-]+)?$/.test(pathname)
+          if (/^\/(?:systems|founder|technology|research|projects|newsroom|history|press)(?:\/[a-z0-9-]+){0,2}$/.test(pathname)
             && existsSync(path.resolve("dist", "." + pathname, "index.html"))) {
             req.url = pathname + "/index.html" + (query ? "?" + query : "");
           }

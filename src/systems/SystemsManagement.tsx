@@ -1,3 +1,4 @@
+import { SystemsEditorial } from "./SystemsEditorial";
 import { useEffect, useState, type FormEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
@@ -164,6 +165,7 @@ export function SystemsManagement() {
   const nodes = [...new Map([...hardwareSeed, ...inventory.map(row => row.profile)].map(node => [node.slug, node])).values()];
   return <section className="space-y-8">
     <h2 className="text-2xl font-semibold">Systems Management</h2>
+    <SystemsEditorial />
     <p role="status">{status}</p>
     <form className="grid gap-3" onSubmit={event => {
       event.preventDefault();

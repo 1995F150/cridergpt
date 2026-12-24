@@ -1,13 +1,14 @@
 const terms = [
   'CriderGPT', 'CriderGPT Systems', 'CriderGPT Engine', 'CG-AI-01', 'CG-AI_01',
   'Jessie Crider', 'CriderGPT AI Compute Node', 'CriderGPT server infrastructure',
-  'CriderGPT Wytheville Virginia',
+  'CriderGPT Wytheville Virginia', 'Jessie Crider AI developer', 'Jessie Crider CriderGPT',
+  'CriderGPT Universal Compute Engine', 'CriderGPT AI research', 'CriderGPT Vulkan', 'CriderGPT infrastructure',
 ];
 const database = process.env.SYSTEMS_SUPABASE_URL;
 const serviceKey = process.env.SYSTEMS_SUPABASE_SERVICE_KEY;
-const budget = Number(process.env.SYSTEMS_DISCOVERY_MAX_REQUESTS ?? 18);
+const budget = Number(process.env.SYSTEMS_DISCOVERY_MAX_REQUESTS ?? 24);
 if (!database || !serviceKey || !Number.isInteger(budget) || budget < terms.length || budget > 30) {
-  throw new Error('Set Systems Supabase server credentials and a request budget between 9 and 30.');
+  throw new Error('Set Systems Supabase server credentials and a request budget between 15 and 30.');
 }
 const providerToken = process.env.SYSTEMS_GITHUB_SEARCH_TOKEN;
 const headers = {Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'};
@@ -47,7 +48,9 @@ if (logs[0] && Date.now() - Date.parse(logs[0].created_at) < 20 * 3600_000) {
 
 const matches = new Map();
 let missed = 0;
+let searches = 0;
 for (const term of terms) {
+  if (searches++ && !providerToken) await new Promise(resolve => setTimeout(resolve, 6500));
   const endpoint = new URL('https://api.github.com/search/repositories');
   endpoint.searchParams.set('q', `"${term}" in:name,description,readme`);
   endpoint.searchParams.set('per_page', '10');
@@ -61,6 +64,7 @@ for (const term of terms) {
     const identity = [repository.full_name, description].join(' ');
     const nodeMatch = /\bcg[-_]ai[-_]01\b/i.test(identity);
     if (!nodeMatch && !/cridergpt/i.test(identity)) continue;
+    if (/Jessie Crider/i.test(term) && !/cridergpt/i.test(identity)) continue;
     if (!/^https:\/\/github\.com\/[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/.test(repository.html_url)) continue;
     const existing = matches.get(repository.html_url);
     if (existing) existing.search_terms.push(term);
