@@ -1,3 +1,4 @@
+import { editorialPages, editorialRoots, loadEditorial, writeNewsFeeds } from "./systems-editorial.mjs";
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -6,7 +7,7 @@ const seed = JSON.parse(await readFile(new URL('../src/systems/hardware.json', i
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const https = (value) => {
-  try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : ''; }
+  try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password && /^(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]*$/i.test(url.hostname) && !/\.(?:local|internal|localhost|test)$/i.test(url.hostname) ? url.href : ''; }
   catch { return ''; }
 };
 const pages = [
@@ -28,8 +29,9 @@ export async function buildSystems(outDir) {
     if (!response.ok) throw new Error(`Cannot read published ${table}: HTTP ${response.status}`);
     return response.json();
   }
-  const [registered, photos, media] = await Promise.all([
+  const [registered, photos, media, editorial] = await Promise.all([
     published('systems_hardware'), published('systems_photos'), published('systems_media'),
+    loadEditorial(url ? {url, key} : null),
   ]);
   const entries = new Map(seed.map((item) => [item.slug, item]));
   for (const row of registered) {
@@ -55,25 +57,30 @@ export async function buildSystems(outDir) {
       return {path: '/systems/' + node.slug, label: node.model, title: node.name, description: `${node.brand} ${node.model}, ${node.unit}. ${node.purpose}`, body: `<dl>${facts.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><h2>Hardware photography</h2>${photoList(associated)}`, node, photos: associated, updated: [node.updated, ...associated.map((image) => image.updated_at)]};
     }),
   ];
+  all.push(...editorialPages(editorial, photos, photoList, escape, https, origin));
   const org = origin + '/#organization';
   for (const page of all) {
     const canonical = origin + page.path;
     const title = page.path === '/systems' ? page.title : page.title + ' | CriderGPT Systems';
-    const trail = [['Home', '/'], ['Systems', '/systems'], ...(page.path === '/systems' ? [] : [[page.label, page.path]])];
+    const group = page.group ?? '/systems';
+    const trail = [['Home', '/'], ...(page.path === group ? [] : [[editorialRoots.find(entry => entry.path === group)?.label ?? 'Systems', group]]), [page.label, page.path]];
     const images = (page.photos ?? []).map((image) => ({'@type': 'ImageObject', contentUrl: imageUrl(image, 1600), name: image.title, caption: image.description, creditText: image.attribution, copyrightNotice: image.attribution, creator: {'@id': org}}));
     const schema = {'@context': 'https://schema.org', '@graph': [
-      {'@type': 'Organization', '@id': org, name: 'CriderGPT Systems', url: origin + '/systems', founder: {'@type': 'Person', name: 'Jessie Crider'}},
+      {'@type': 'Organization', '@id': org, name: 'CriderGPT', url: origin, founder: {'@id': origin + '/founder#jessie-crider'}},
+      {'@type': 'Organization', '@id': origin + '/systems#initiative', name: 'CriderGPT Systems', url: origin + '/systems', parentOrganization: {'@id': org}},
       {'@type': 'WebSite', '@id': origin + '/#website', url: origin, name: 'CriderGPT', publisher: {'@id': org}},
       {'@type': 'WebPage', '@id': canonical, url: canonical, name: title, description: page.description, isPartOf: {'@id': origin + '/#website'}, breadcrumb: {'@id': canonical + '#breadcrumbs'}},
       {'@type': 'BreadcrumbList', '@id': canonical + '#breadcrumbs', itemListElement: trail.map(([name, path], i) => ({'@type': 'ListItem', position: i + 1, name, item: origin + path}))},
-      ...(page.node ? [{'@type': 'IndividualProduct', name: page.node.name, model: page.node.model, alternateName: page.node.alternate, identifier: page.node.unit, description: page.node.purpose, url: canonical, manufacturer: {'@id': org}, ...(images.length ? {image: images} : {})}] : images),
+      ...(page.node ? [{'@type': 'IndividualProduct', name: page.node.name, model: page.node.model, alternateName: page.node.alternate, identifier: page.node.unit, description: page.node.purpose, url: canonical, manufacturer: {'@id': origin + '/systems#initiative'}, ...(images.length ? {image: images} : {})}] : images),
+      ...(page.schema ?? []),
     ]};
     const socialImage = images[0]?.contentUrl ?? origin + '/cridergpt-logo.png';
-    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="${escape(page.description)}"><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="/systems-directory.css"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${escape(socialImage)}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script></head><body><header><a class="brand" href="/"><img src="/cridergpt-logo.png" width="36" height="36" alt="">CriderGPT</a><nav aria-label="Systems">${pages.map((entry) => `<a href="${entry.path}"${entry.path === page.path ? ' aria-current="page"' : ''}>${entry.label}</a>`).join('')}</nav></header><main><nav aria-label="Breadcrumb">${trail.map(([label, path]) => `<a href="${path}"${path === page.path ? ' aria-current="page"' : ''}>${escape(label)}</a>`).join('')}</nav><h1>${escape(page.title)}</h1><p>${escape(page.description)}</p>${page.body}</main><dialog id="photo-viewer" aria-label="Hardware photograph"><form method="dialog"><button>Close</button></form><img alt=""></dialog><script defer src="/systems-viewer.js"></script><footer><a href="/systems">CriderGPT Systems</a><a href="/privacy">Privacy</a></footer></body></html>`;
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="${escape(page.description)}"><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="/systems-directory.css"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${escape(socialImage)}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script></head><body><header><a class="brand" href="/"><img src="/cridergpt-logo.png" width="36" height="36" alt="">CriderGPT</a><nav aria-label="Public directory">${[...pages, ...editorialRoots].map((entry) => `<a href="${entry.path}"${entry.path === page.path ? ' aria-current="page"' : ''}>${entry.label}</a>`).join('')}</nav></header><main><nav aria-label="Breadcrumb">${trail.map(([label, path]) => `<a href="${path}"${path === page.path ? ' aria-current="page"' : ''}>${escape(label)}</a>`).join('')}</nav><h1>${escape(page.title)}</h1><p>${escape(page.description)}</p>${page.body}</main><dialog id="photo-viewer" aria-label="Hardware photograph"><form method="dialog"><button>Close</button></form><img alt=""></dialog><script defer src="/systems-viewer.js"></script><footer><a href="/systems">CriderGPT Systems</a><a href="/privacy">Privacy</a></footer></body></html>`;
     const directory = resolve(outDir, '.' + page.path);
     await mkdir(directory, {recursive: true});
     await writeFile(resolve(directory, 'index.html'), html);
   }
+  await writeNewsFeeds(outDir, editorial, origin, escape);
   const declaration = '<?xml version="1.0" encoding="UTF-8"?>';
   const namespace = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
   const sitemapFile = resolve(outDir, 'sitemap.xml');
@@ -84,7 +91,7 @@ export async function buildSystems(outDir) {
   });
   await writeFile(sitemapFile, sitemap.replace('</urlset>', urls.join('\n') + '\n</urlset>'));
   await writeFile(resolve(outDir, 'systems-images.xml'), `${declaration}<urlset ${namespace} xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${all.filter((page) => page.photos?.length).map((page) => `<url><loc>${origin}${page.path}</loc>${page.photos.map((image) => `<image:image><image:loc>${escape(imageUrl(image, 1600))}</image:loc></image:image>`).join('')}</url>`).join('')}</urlset>`);
-  if (photos.length) {
+  if (all.some(page => page.photos?.length)) {
     const robots = resolve(outDir, 'robots.txt');
     await writeFile(robots, (await readFile(robots, 'utf8')).trimEnd() + '\n\nSitemap: ' + origin + '/systems-images.xml\n');
   }

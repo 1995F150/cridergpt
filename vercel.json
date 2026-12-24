@@ -4,8 +4,73 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/systems", "destination": "/systems/index.html" },
-    { "source": "/systems/:slug", "destination": "/systems/:slug/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/systems",
+      "destination": "/systems/index.html"
+    },
+    {
+      "source": "/systems/:slug",
+      "destination": "/systems/:slug/index.html"
+    },
+    {
+      "source": "/founder",
+      "destination": "/founder/index.html"
+    },
+    {
+      "source": "/technology",
+      "destination": "/technology/index.html"
+    },
+    {
+      "source": "/technology/:slug([a-z0-9-]+)",
+      "destination": "/technology/:slug/index.html"
+    },
+    {
+      "source": "/research",
+      "destination": "/research/index.html"
+    },
+    {
+      "source": "/research/:slug([a-z0-9-]+)",
+      "destination": "/research/:slug/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects/index.html"
+    },
+    {
+      "source": "/projects/:slug([a-z0-9-]+)",
+      "destination": "/projects/:slug/index.html"
+    },
+    {
+      "source": "/newsroom",
+      "destination": "/newsroom/index.html"
+    },
+    {
+      "source": "/newsroom/:slug([a-z0-9-]+)",
+      "destination": "/newsroom/:slug/index.html"
+    },
+    {
+      "source": "/history",
+      "destination": "/history/index.html"
+    },
+    {
+      "source": "/history/:slug([a-z0-9-]+)",
+      "destination": "/history/:slug/index.html"
+    },
+    {
+      "source": "/press",
+      "destination": "/press/index.html"
+    },
+    {
+      "source": "/press/:slug([a-z0-9-]+)",
+      "destination": "/press/:slug/index.html"
+    },
+    {
+      "source": "/technology/benchmarks/:slug([a-z0-9-]+)",
+      "destination": "/technology/benchmarks/:slug/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
