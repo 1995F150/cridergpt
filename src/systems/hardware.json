@@ -1,0 +1,15 @@
+[
+  {
+    "slug": "cg-ai-01",
+    "brand": "CriderGPT Systems",
+    "name": "AI Compute Node 01",
+    "model": "CG-AI-01",
+    "alternate": "CG-AI_01",
+    "unit": "Unit 001",
+    "location": "Wytheville, Virginia, United States",
+    "founder": "Jessie Crider",
+    "category": "AI compute server",
+    "chassis": "4U rackmount",
+    "purpose": "Local AI computing, inference, research, and infrastructure development."
+  }
+]

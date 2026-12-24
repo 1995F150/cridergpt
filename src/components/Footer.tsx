@@ -34,6 +34,7 @@ export function Footer() {
           
           <div className="flex flex-wrap justify-center items-center gap-4 text-xs">
             <span className="text-muted-foreground/60">v{APP_VERSION}</span>
+            <a href="/systems" className="text-muted-foreground hover:text-primary transition-colors">Systems</a>
             <Link to="/our-story" className="text-muted-foreground hover:text-primary transition-colors">Our Timeline</Link>
             <Link 
               to="/snapchat-lens" 

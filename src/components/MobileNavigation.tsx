@@ -246,7 +246,8 @@ export function MobileNavigation({
         
         <ScrollArea className="h-[calc(100vh-60px)]">
           <div className="px-2 py-3">
-            {navigationGroups.map((group) => (
+            <a href="/systems" className="block rounded-md px-3 py-2 text-sm font-medium hover:bg-muted">Systems</a>
+          {navigationGroups.map((group) => (
               <div key={group.label} className="mb-4">
                 <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground tracking-wider">
                   {group.label}

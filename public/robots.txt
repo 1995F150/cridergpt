@@ -4,6 +4,7 @@ Allow: /
 
 # Sitemap
 Sitemap: https://cridergpt.lovable.app/sitemap.xml
+Sitemap: https://cridergpt.com/sitemap.xml
 
 # Crawl-delay for polite crawling
 Crawl-delay: 1
