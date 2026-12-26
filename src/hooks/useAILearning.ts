@@ -118,7 +118,7 @@ export function useAILearning() {
         const result = await generateNativeResponse(input, selectedModel, conversationHistory, imageData);
         // Native inference bypasses the legacy route, not the learning records.
         // Logging failures must never discard a generated reply or replay inference.
-        const writes = await Promise.allSettled([
+        void Promise.allSettled([
           storeInteraction(input || 'Image analysis', result.response, category, undefined, [
             category || 'general', 'crider-gpt', 'native-model',
             result.model || selectedModel,
@@ -132,10 +132,11 @@ export function useAILearning() {
               requested_model: result.requested_model || selectedModel,
               imageUrl: result.imageUrl,
             }),
-        ]);
-        if (writes.some(write => write.status === 'rejected' || !write.value)) {
-          toast({ title: 'AI memory not saved', description: 'Your model replied, but its learning record could not be saved. Your chat history is saved separately.', variant: 'destructive' });
-        }
+        ]).then(writes => {
+          if (writes.some(write => write.status === 'rejected' || !write.value)) {
+            toast({ title: 'AI memory not saved', description: 'Your model replied, but its learning record could not be saved. Your chat history is saved separately.', variant: 'destructive' });
+          }
+        });
         return result;
       }
       finally { setIsLoading(false); }
@@ -182,19 +183,14 @@ export function useAILearning() {
         imageData ? 'vision-analysis' : 'text-interaction'
       ];
       
-      await storeInteraction(input || "Image analysis", response, category, undefined, contextTags);
-      
-      // Store to ai_memory for CriderGPT v3.4 memory system
-      await storeMemory(
-        input || "Image analysis", 
-        response,
-        imageData ? 'image' : 'conversation',
-        {
+      void Promise.allSettled([
+        storeInteraction(input || "Image analysis", response, category, undefined, contextTags),
+        storeMemory(input || "Image analysis", response, imageData ? 'image' : 'conversation', {
           category: category || 'general',
           imageUrl: imageData,
-          model: selectedModel
-        }
-      );
+          model: selectedModel,
+        }),
+      ]);
       
       return { response, imageUrl: imageData, source: data?.source };
     } catch (error) {
