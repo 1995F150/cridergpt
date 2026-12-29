@@ -1,0 +1,32 @@
+name: Systems media discovery
+
+on:
+  schedule:
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: systems-media-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SYSTEMS_SUPABASE_URL: ${{ vars.SYSTEMS_SUPABASE_URL }}
+      SYSTEMS_SUPABASE_SERVICE_KEY: ${{ secrets.SYSTEMS_SUPABASE_SERVICE_KEY }}
+      SYSTEMS_GITHUB_SEARCH_TOKEN: ${{ secrets.SYSTEMS_GITHUB_SEARCH_TOKEN }}
+      SYSTEMS_DISCOVERY_MAX_REQUESTS: ${{ vars.SYSTEMS_DISCOVERY_MAX_REQUESTS || '18' }}
+    steps:
+      - if: ${{ env.SYSTEMS_SUPABASE_SERVICE_KEY != '' && env.SYSTEMS_SUPABASE_URL != '' }}
+        uses: actions/checkout@v4
+      - if: ${{ env.SYSTEMS_SUPABASE_SERVICE_KEY != '' && env.SYSTEMS_SUPABASE_URL != '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - if: ${{ env.SYSTEMS_SUPABASE_SERVICE_KEY != '' && env.SYSTEMS_SUPABASE_URL != '' }}
+        run: node scripts/discover-systems-media.mjs

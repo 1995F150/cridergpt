@@ -1,3 +1,4 @@
+import { SystemsManagement } from "@/systems/SystemsManagement";
 import { useState, useEffect } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Shield, Users, CreditCard, Flag, BarChart3, FileText, Settings, BookOpen, Mail, DollarSign, AlertTriangle, ClipboardList, Database, TerminalSquare, FileJson, Ghost, Nfc, Package, Cpu, Lightbulb, Tag, ShoppingBag, QrCode, Barcode, Receipt, HardDrive, Rocket, Server, Brain } from 'lucide-react';
@@ -105,6 +106,7 @@ export function AdminPanel() {
           <TabsTrigger value="dashboard" className="gap-2 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm">
             <BarChart3 className="h-4 w-4" /> Dashboard
           </TabsTrigger>
+          <TabsTrigger value="systems">Systems Management</TabsTrigger>
           <TabsTrigger value="users" className="gap-2 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm">
             <Users className="h-4 w-4" /> Users
           </TabsTrigger>
@@ -195,6 +197,7 @@ export function AdminPanel() {
         </TabsList>
 
         <TabsContent value="dashboard"><AdminDashboard /></TabsContent>
+        <TabsContent value="systems"><SystemsManagement /></TabsContent>
         <TabsContent value="users"><UserManagement /></TabsContent>
         <TabsContent value="subscriptions"><SubscriptionManager /></TabsContent>
         <TabsContent value="moderation"><ContentModeration /></TabsContent>
