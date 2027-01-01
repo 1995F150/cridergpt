@@ -6,3 +6,5 @@
 - Public history uses documented dates and explicit development/validation states; never infer releases, completed capabilities, or spending from plans.
 - Derive replacements for legacy subscription model labels from the configured model registry through `planPresentation`; keep fetched prices, limits, and non-model features untouched so presentation updates cannot change entitlements.- Gate every advertising or analytics tag on `canTrack(purpose)` from `src/lib/consent.ts` and render consent UI only through `ConsentManager`; a tag that bypasses it would send data before the visitor's choice.
 - Report ad conversions only from a server-confirmed outcome with the amount returned by the confirming function and the checkout session ID as event ID, so reloads and client-side prices cannot inflate counts.
+
+- Keep Index eagerly imported and every other route page loaded with React.lazy inside the shared Routes Suspense boundary, so opening the homepage does not download unrelated pages.
