@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CriderGPT API</title>
+<style>
+:root {color-scheme:dark;font-family:system-ui,sans-serif;color:#fff;background:#090909}
+body {margin:0} main {max-width:60rem;margin:auto;padding:3rem 1.25rem}
+a {color:inherit;text-underline-offset:.2em} h1 {font-size:clamp(3rem,10vw,7rem);letter-spacing:-.08em;margin:.6em 0 .15em}
+p {color:#c6c6c6;line-height:1.65} section {border-top:1px solid #3a3a3a;padding:1.4rem 0}
+code {overflow-wrap:anywhere} dt {font-weight:700;margin-top:1rem} dd {margin:.35rem 0;color:#c6c6c6}
+button {background:white;color:black;font:inherit;padding:.55rem 1rem;border:0;border-radius:.25rem;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">CriderGPT</a><h1>API gateway</h1><p>Public routes and live connectivity for the CriderGPT API.</p></header>
+<section aria-labelledby="status-title">
+<h2 id="status-title">Gateway status</h2>
+<p id="health" role="status">Checking gateway health…</p>
+<p>Health checks verify connectivity. Chat availability and moderation are separate.</p>
+<button id="refresh" type="button">Refresh status</button>
+<noscript><p><a href="https://api.cridergpt.com/v1/health">View the live health response</a>.</p></noscript>
+</section>
+<section aria-labelledby="routes"><h2 id="routes">Public routes</h2>
+<p>Base URL <code>https://api.cridergpt.com/v1</code></p>
+<dl>
+<dt><code>GET /health</code></dt><dd>Public gateway health. <a href="https://api.cridergpt.com/v1/health">Open JSON</a></dd>
+<dt><code>GET /models</code></dt><dd>Model catalog. Requires a CriderGPT API key.</dd>
+<dt><code>POST /chat</code></dt><dd>Text inference. Requires a CriderGPT API key and an available moderated route.</dd>
+</dl>
+</section>
+</main>
+<script>
+const health = document.getElementById('health');
+const refresh = document.getElementById('refresh');
+async function check() {
+  refresh.disabled = true;
+  try {
+    const response = await fetch('/api/gateway-health', {cache:'no-store', signal:AbortSignal.timeout(7000)});
+    const body = response.ok ? await response.json() : null;
+    health.textContent = body?.status === 'ok'
+      ? 'Gateway reachable · Checked ' + new Date().toLocaleTimeString()
+      : 'Gateway health could not be verified.';
+  } catch {
+    health.textContent = 'Gateway health could not be verified.';
+  } finally {
+    refresh.disabled = false;
+  }
+}
+refresh.addEventListener('click', check);
+check();
+</script>
+</body>
+</html>
