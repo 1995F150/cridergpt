@@ -25,3 +25,9 @@
 - [x] Rewrite the privacy policy to disclose advertising sharing with Facebook.
 - [x] Publish, verify visit counting on the live site, and create the paused campaign. A real purchase send is still unverified.
 - [x] Campaign turned on with Jessie's approval; ads in Facebook review.
+
+## Public server photo gallery
+- [x] Convert and optimize all four server photos, removing embedded location metadata.
+- [x] Add a branded public gallery linked from the homepage and timeline.
+- [x] Add descriptive image information, share metadata and an image sitemap.
+- [x] Verify all four photos, enlarged viewing, timeline navigation, metadata, sitemap and mobile layout.

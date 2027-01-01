@@ -94,6 +94,7 @@ export default function ProductTimeline() {
         </section>
 
         <TimelineInvestment />
+        <div className="container max-w-5xl px-4 pb-10"><Button asChild variant="outline"><Link to="/servers">See our server photos<ArrowRight className="ml-2 h-4 w-4" /></Link></Button></div>
         <section className="border-y border-border bg-muted/30" aria-labelledby="next-heading">
           <div className="container max-w-5xl px-4 py-10">
             <div><p className="text-sm font-medium text-primary">Still being built</p><h2 id="next-heading" className="mt-2 text-2xl font-bold">The next chapter</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">Private-server synchronization, archives and the Training Control Center remain unfinished. Broader GPU compatibility and full GPU training are development objectives, not completed achievements.</p></div>

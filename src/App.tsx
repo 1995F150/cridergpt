@@ -40,6 +40,7 @@ const BreedDetail = lazy(() => import("./pages/BreedDetail"));
 const Guides = lazy(() => import("./pages/Guides"));
 const UniversalComputeEngine = lazy(() => import("./pages/UniversalComputeEngine"));
 const ProductTimeline = lazy(() => import("./pages/ProductTimeline"));
+const Servers = lazy(() => import("./pages/Servers"));
 const GuideDetail = lazy(() => import("./pages/GuideDetail"));
 const Recipes = lazy(() => import("./pages/Recipes"));
 const LinkPC = lazy(() => import("./pages/LinkPC"));
@@ -179,6 +180,7 @@ const App = () => {
                       <Route path="/guides" element={<Guides />} />
                       <Route path="/universal-compute-engine" element={<UniversalComputeEngine />} />
                       <Route path="/our-story" element={<ProductTimeline />} />
+                      <Route path="/servers" element={<Servers />} />
                       <Route path="/guides/:slug" element={<GuideDetail />} />
                       <Route path="/recipes" element={<Recipes />} />
                       <Route path="/link-pc" element={<LinkPC />} />

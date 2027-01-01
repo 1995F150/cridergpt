@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://cridergpt.com/servers</loc>
+    <image:image>
+      <image:loc>https://cridergpt.com/__l5e/assets-v1/8d3d0be7-566d-4438-8d04-95b095ffceec/cridergpt-blue-lit-server-cabinet.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://cridergpt.com/__l5e/assets-v1/06aeea80-f536-45d0-8bf7-a500af3b1af2/cridergpt-server-enclosure.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://cridergpt.com/__l5e/assets-v1/40134c4c-d035-41ad-aa4e-1418bd88552f/cridergpt-server-rack.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://cridergpt.com/__l5e/assets-v1/7c7b08bc-f213-4eb9-9b39-2e7ebbf8220b/cridergpt-rack-workspace.jpg</image:loc>
+    </image:image>
+  </url>
+</urlset>

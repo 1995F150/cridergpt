@@ -289,6 +289,7 @@ export default function Index() {
                   </div>
 
                   <div className="space-y-3">
+                    <Link to="/servers" className="inline-flex items-center text-sm font-semibold text-primary hover:underline">See inside our servers →</Link>
                     <h2 className="text-lg md:text-xl font-bold text-foreground">What is CriderGPT?</h2>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       CriderGPT is a free AI assistant built for agriculture, welding, FFA, and practical trades. Created by Jessie Crider — FFA Historian 2025–2026 from Southwest Virginia — it combines real-world knowledge with AI to help farmers, students, and tradespeople get answers fast. From soil health calculators and crop rotation planners to welding rod guides and voltage drop calculators, CriderGPT has 30+ built-in tools designed for people who work with their hands.
