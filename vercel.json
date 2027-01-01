@@ -3,5 +3,9 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api", "destination": "/api/index.html" },
+    { "source": "/api/gateway-health", "destination": "https://api.cridergpt.com/v1/health" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
