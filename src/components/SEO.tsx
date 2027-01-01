@@ -18,7 +18,7 @@ export const SEO = ({ page = 'default' }: SEOProps) => {
         "operatingSystem": "Web, Android, Windows",
         "applicationCategory": "UtilitiesApplication",
         "description": "CriderGPT is the official AI-powered assistant app built by Jessie Crider. Features AI chat, 30+ smart calculators, FFA dashboard, livestock tracking, AI image generation, document analysis, and more.",
-        "url": "https://www.cridergpt.com",
+        "url": "https://cridergpt.com",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
           "@type": "Offer",
@@ -30,12 +30,7 @@ export const SEO = ({ page = 'default' }: SEOProps) => {
         "author": {
           "@type": "Person",
           "name": "Jessie Crider",
-          "url": "https://www.cridergpt.com"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "reviewCount": "127"
+          "url": "https://cridergpt.com"
         },
         "featureList": [
           "AI Chat Assistant",
@@ -56,27 +51,19 @@ export const SEO = ({ page = 'default' }: SEOProps) => {
       {
         "@type": "Organization",
         "name": "CriderGPT",
-        "url": "https://www.cridergpt.com",
-        "logo": "https://www.cridergpt.com/lovable-uploads/1b1242ff-1483-4ec4-ba1d-41b6c2478a76.png",
+        "url": "https://cridergpt.com",
+        "logo": "https://cridergpt.com/lovable-uploads/1b1242ff-1483-4ec4-ba1d-41b6c2478a76.png",
         "founder": {
           "@type": "Person",
           "name": "Jessie Crider"
-        },
-        "sameAs": [
-          "https://github.com/cridergpt",
-          "https://twitter.com/cridergpt"
-        ]
+        }
       },
       {
         "@type": "WebSite",
         "name": "CriderGPT",
-        "url": "https://www.cridergpt.com",
-        "description": "The official CriderGPT web app — not the landing page. Use AI chat, calculators, FFA tools, and more.",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://www.cridergpt.com/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "url": "https://cridergpt.com",
+        "description": "The official CriderGPT web app. Use AI chat, calculators, FFA tools, and more."
+
       }
     ]
   };
@@ -93,13 +80,13 @@ export const SEO = ({ page = 'default' }: SEOProps) => {
       <meta property="og:description" content={seo.description} />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={seo.canonical} />
-      <meta property="og:image" content={seo.ogImage || "https://www.cridergpt.com/lovable-uploads/1b1242ff-1483-4ec4-ba1d-41b6c2478a76.png"} />
+      <meta property="og:image" content={seo.ogImage || "https://cridergpt.com/lovable-uploads/1b1242ff-1483-4ec4-ba1d-41b6c2478a76.png"} />
 
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={seo.title} />
       <meta name="twitter:description" content={seo.description} />
-      <meta name="twitter:image" content={seo.ogImage || "https://www.cridergpt.com/lovable-uploads/1b1242ff-1483-4ec4-ba1d-41b6c2478a76.png"} />
+      <meta name="twitter:image" content={seo.ogImage || "https://cridergpt.com/lovable-uploads/1b1242ff-1483-4ec4-ba1d-41b6c2478a76.png"} />
 
       {/* Structured Data */}
       <script type="application/ld+json">

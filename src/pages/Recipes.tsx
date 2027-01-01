@@ -122,7 +122,7 @@ export default function Recipes() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <ChefHat className="h-6 w-6 text-primary" />
-              Recipe Generator
+              <h1>Recipe Generator</h1>
             </CardTitle>
             <p className="text-sm text-muted-foreground">
               Food recipes or hands-on craft project plans. Pick a mode, describe what you want, hit generate.

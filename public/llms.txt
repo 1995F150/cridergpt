@@ -1,0 +1,13 @@
+# CriderGPT
+
+> Independent AI platform created by Jessie Crider for farming, welding, FFA and practical projects.
+
+## Public information
+- [About CriderGPT](https://cridergpt.com/info): Project background and infrastructure plans, with development states.
+- [Company timeline](https://cridergpt.com/our-story): Documented history, founder-reported investment and infrastructure.
+- [Universal Compute Engine](https://cridergpt.com/universal-compute-engine): Validated AMD RX 580 adapter-training milestone and future objectives.
+- [Our servers](https://cridergpt.com/servers): Original photos and descriptions of physical equipment, not live telemetry.
+- [Breed encyclopedia](https://cridergpt.com/breeds): Public livestock breed reference profiles and show tips.
+- [Privacy policy](https://cridergpt.com/privacy): Data use and advertising choices.
+
+Private chats, accounts, developer tools and API endpoints are not public reference material.

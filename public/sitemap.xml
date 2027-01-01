@@ -1,109 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
-  <!-- Homepage (Official App) -->
-  <url>
-    <loc>https://cridergpt.lovable.app/</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- Auth / Sign Up -->
-  <url>
-    <loc>https://cridergpt.lovable.app/auth</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Snapchat Lens Page -->
-  <url>
-    <loc>https://cridergpt.lovable.app/snapchat-lens</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- RDR2 Guide (SEO Magnet) -->
-  <url>
-    <loc>https://cridergpt.lovable.app/rdr2-guide</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- User Agreement -->
-  <url>
-    <loc>https://cridergpt.lovable.app/user-agreement</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <!-- TTS Policy -->
-  <url>
-    <loc>https://cridergpt.lovable.app/tts-policy</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-
-  <!-- System Diagnostics -->
-  <url>
-    <loc>https://cridergpt.lovable.app/system-diagnostics</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <!-- CriderGPT Store -->
-  <url>
-    <loc>https://cridergpt.lovable.app/store</loc>
-    <lastmod>2026-04-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Custom Snapchat Filters -->
-  <url>
-    <loc>https://cridergpt.lovable.app/custom-filters</loc>
-    <lastmod>2026-04-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- Growth: Invite friends -->
-  <url>
-    <loc>https://cridergpt.lovable.app/invite</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Growth: FFA Chapter Leaderboard -->
-  <url>
-    <loc>https://cridergpt.lovable.app/leaderboard</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- SEO: Livestock Breed Encyclopedia -->
-  <url>
-    <loc>https://cridergpt.lovable.app/breeds</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url><loc>https://cridergpt.lovable.app/breeds/angus</loc><lastmod>2026-05-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://cridergpt.lovable.app/breeds/hereford</loc><lastmod>2026-05-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://cridergpt.lovable.app/breeds/holstein</loc><lastmod>2026-05-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://cridergpt.lovable.app/breeds/jersey</loc><lastmod>2026-05-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://cridergpt.lovable.app/breeds/duroc</loc><lastmod>2026-05-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://cridergpt.lovable.app/breeds/yorkshire</loc><lastmod>2026-05-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://cridergpt.lovable.app/breeds/suffolk</loc><lastmod>2026-05-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://cridergpt.lovable.app/breeds/boer</loc><lastmod>2026-05-01</lastmod><priority>0.7</priority></url>
-
+  <url><loc>https://cridergpt.com/</loc></url>
+  <url><loc>https://cridergpt.com/info</loc></url>
+  <url><loc>https://cridergpt.com/our-story</loc></url>
+  <url><loc>https://cridergpt.com/universal-compute-engine</loc></url>
   <url><loc>https://cridergpt.com/servers</loc></url>
+  <url><loc>https://cridergpt.com/breeds</loc></url>
+  <url><loc>https://cridergpt.com/breeds/angus</loc></url>
+  <url><loc>https://cridergpt.com/breeds/hereford</loc></url>
+  <url><loc>https://cridergpt.com/breeds/holstein</loc></url>
+  <url><loc>https://cridergpt.com/breeds/jersey</loc></url>
+  <url><loc>https://cridergpt.com/breeds/duroc</loc></url>
+  <url><loc>https://cridergpt.com/breeds/yorkshire</loc></url>
+  <url><loc>https://cridergpt.com/breeds/suffolk</loc></url>
+  <url><loc>https://cridergpt.com/breeds/boer</loc></url>
+  <url><loc>https://cridergpt.com/snapchat-lens</loc></url>
+  <url><loc>https://cridergpt.com/privacy</loc></url>
+  <url><loc>https://cridergpt.com/delete-account</loc></url>
+  <url><loc>https://cridergpt.com/tts-policy</loc></url>
+  <url><loc>https://cridergpt.com/user-agreement</loc></url>
 </urlset>

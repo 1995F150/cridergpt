@@ -18,6 +18,7 @@ import { OnboardingTour } from "@/components/OnboardingTour";
 import { initGA } from './utils/analytics';
 import { ConsentManager } from '@/components/consent/ConsentManager';
 import Index from "./pages/Index";
+import { PublicRouteSEO } from "./seo/PublicRouteSEO";
 const Info = lazy(() => import("./pages/Info"));
 const Auth = lazy(() => import("./pages/Auth"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -253,6 +254,7 @@ const App = () => {
                       {/* Catch all route */}
                       <Route path="*" element={<NotFound />} />
                     </Routes>
+                    <PublicRouteSEO />
                   </Suspense>
                   <OnboardingTour />
                 </MaintenanceGuard>

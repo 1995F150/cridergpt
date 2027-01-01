@@ -14,7 +14,7 @@ const AGREEMENT_BASE64 = "Q3JpZGVyR1BUIFVzZXIgQWdyZWVtZW50CgpMYXN0IHVwZGF0ZWQ6IE
 const AGREEMENT_VERSION = "3.0.0";
 
 export default function UserAgreement() {
-  const [agreementText, setAgreementText] = useState('');
+  const [agreementText, setAgreementText] = useState(() => atob(AGREEMENT_BASE64));
   const [agreementAccepted, setAgreementAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -93,7 +93,7 @@ export default function UserAgreement() {
               <ArrowLeft className="h-4 w-4" />
             </Button>
             <CardTitle className="text-2xl font-bold bg-gradient-to-r from-cyber-blue to-tech-accent bg-clip-text text-transparent">
-              User Agreement
+              <h1>User Agreement</h1>
             </CardTitle>
           </div>
           <p className="text-muted-foreground ml-12">

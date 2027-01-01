@@ -102,7 +102,7 @@ export function GuestWelcomeHero({ onSuggestionClick, messagesRemaining }: Guest
             <Tag className="h-5 w-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-sm font-semibold text-foreground">NFC Smart Livestock Tags</h3>
+            <h2 className="text-sm font-semibold text-foreground">NFC Smart Livestock Tags</h2>
             <p className="text-xs text-muted-foreground">Scan & track animals instantly. $3.50/tag — ships to your door.</p>
           </div>
           <Button size="sm" variant="default" className="shrink-0" onClick={() => window.location.href = '/store'}>
@@ -113,7 +113,7 @@ export function GuestWelcomeHero({ onSuggestionClick, messagesRemaining }: Guest
 
       {/* Feature cards */}
       <div className="w-full space-y-2">
-        <p className="text-xs font-medium text-muted-foreground text-center uppercase tracking-wider">What's inside</p>
+        <h2 className="text-xs font-medium text-muted-foreground text-center uppercase tracking-wider">What's inside</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {featureHighlights.map((f, i) => (
             <Card key={i} className="border-border/50 bg-card/50 hover:bg-accent/30 transition-colors duration-200">
