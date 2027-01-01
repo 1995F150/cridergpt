@@ -13,7 +13,8 @@
     "electron:dev": "electron electron/main.cjs",
     "electron:build": "vite build && electron-packager . CriderGPT --overwrite --out=electron-release --ignore=\"^/src\" --ignore=\"^/public\" --ignore=\"^/electron-release\"",
     "test:chat-routing": "node tests/chat-routing.mjs",
-    "test:timeline": "node tests/product-timeline.mjs"
+    "test:timeline": "node tests/product-timeline.mjs",
+    "test:seo": "node tests/seo/public-output.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

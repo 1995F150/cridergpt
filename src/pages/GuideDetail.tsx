@@ -31,6 +31,7 @@ export default function GuideDetail() {
 
   if (notFound) {
     return <main className="container py-12 text-center">
+      <Helmet><title>Guide not found | CriderGPT</title><meta name="robots" content="noindex,follow" /></Helmet>
       <p className="text-muted-foreground">Guide not found.</p>
       <Link to="/guides"><Button variant="link">Back to guides</Button></Link>
     </main>;

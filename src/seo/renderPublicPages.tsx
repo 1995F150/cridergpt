@@ -1,6 +1,6 @@
 // Build-time only. Do not import this module from the browser application.
 import { renderToString } from 'react-dom/server';
-import { StaticRouter } from 'react-router-dom/server';
+import { StaticRouter } from 'react-router-dom/server.js';
 import { Routes, Route, Link } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { PublicRouteSEO } from './PublicRouteSEO';
@@ -16,6 +16,8 @@ import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import DeleteAccountInfo from '@/pages/DeleteAccountInfo';
 import TTSPolicyPage from '@/pages/TTSPolicyPage';
 import UserAgreement from '@/pages/UserAgreement';
+import Recipes from '@/pages/Recipes';
+import { RDR2GuidePanel } from '@/components/panels/RDR2GuidePanel';
 import { GuestWelcomeHero } from '@/components/GuestWelcomeHero';
 import { Footer } from '@/components/Footer';
 
@@ -28,9 +30,10 @@ function PublicHome() {
     </nav>
   </main><Footer /></div>;
 }
+export const publicSitemapPaths = publicPages.map(page => page.path);
 export function renderPublicPages() {
   HelmetProvider.canUseDOM = false;
-  return publicPages.map(page => {
+  return publicPages.filter(page => page.render !== 'client').map(page => {
     const context: any = {};
     const body = renderToString(<HelmetProvider context={context}><StaticRouter location={page.path}>
       <Routes>
@@ -46,6 +49,8 @@ export function renderPublicPages() {
         <Route path="/delete-account" element={<DeleteAccountInfo />} />
         <Route path="/tts-policy" element={<TTSPolicyPage />} />
         <Route path="/user-agreement" element={<UserAgreement />} />
+        <Route path="/recipes" element={<Recipes />} />
+        <Route path="/rdr2-guide" element={<RDR2GuidePanel />} />
       </Routes><PublicRouteSEO />
     </StaticRouter></HelmetProvider>);
     if (!/<h1\b/.test(body)) throw new Error(`Public page has no H1: ${page.path}`);

@@ -33,7 +33,7 @@
 - [x] Verify all four photos, enlarged viewing, timeline navigation, metadata, sitemap and mobile layout.
 
 ## Technical SEO and public indexing
-- [ ] Add bounded, session-free static HTML generation for approved informational routes without framework migration.
-- [ ] Correct public canonical metadata, factual structured data, crawler rules and sitemap coverage.
+- [x] Add bounded, session-free static HTML generation for approved informational routes without framework migration.
+- [x] Correct public canonical metadata, factual structured data, crawler rules and sitemap coverage.
 - [ ] Verify raw HTML, interactive pages, output limits and performance; provide an indexing report.
 - [ ] Search Console verification and submission wait on an authorized Google connection and publication.
